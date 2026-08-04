@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Efficia Learning Institute · Edutech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <!-- <div class="img-logo"><img src="logo.png" alt="" srcset="" style="width: 50px;"></div> -->
+    <div class="logo">EFFICIA<span>.</span></div>
+    <div class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#why">Why Efficia</a>
+      <a href="#path">Career Path</a>
+      <button class="nav-cta" onclick="openModal()">Enquire Now</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="container">
+    <section class="section section-hero" id="home">
+      <div class="hero-text">
+        <h1>Build <span>future‑ready</span><br />careers with clarity.</h1>
+        <p>Industry‑aligned training in AI, Cybersecurity, and modern business workflows — designed for the next generation of professionals.</p>
+        <div class="hero-actions">
+          <button class="btn-primary amber" onclick="openModal()">Enquire Now</button>
+          <button class="btn-secondary amber-border" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Explore Programs</button>
+        </div>
+      </div>
+
+      <!-- space animation with click -->
+      <div class="hero-launch-stage" id="launchStage">
+        <canvas id="spaceCanvas"></canvas>
+        <div class="growth-capsule capsule-left" id="launchText">
+          🚀 <span class="val">Launch Your Career</span>
+        </div>
+        <div class="growth-capsule capsule-right">
+          📊 Learn · Build · Grow
+        </div>
+        <div class="rocket-assembly" id="rocketChassis">
+          <svg class="rocket-chassis" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 64L4 80V86L18 80" class="fins" />
+            <path d="M52 64L60 80V86L46 80" class="fins" />
+            <path d="M32 6C32 6 48 20 48 48C48 68 44 78 44 78H20C20 78 16 68 16 48C16 20 32 6 32 6Z" class="hull" />
+            <path d="M25 78L22 84H42L39 78Z" fill="#374151" stroke="rgba(255,255,255,0.1)" />
+            <circle cx="32" cy="34" r="6" class="glass" />
+            <path d="M32 12V22" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <rect x="29" y="52" width="6" height="14" rx="3" fill="rgba(0,0,0,0.3)" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRAMS (BENTO) ===== -->
+    <section class="section" id="programs">
+      <h2 class="section-title">Our <span>Programs</span></h2>
+      <div class="filter-group">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Tech & AI</button>
+        <button class="filter-btn">Business & Admin</button>
+      </div>
+      <div class="bento-grid" id="bentoGrid">
+        <div class="bento-item">
+          <h3>AI & ML Core</h3>
+          <p>Python, TensorFlow, deployment pipelines, and real‑world AI applications.</p>
+          <span class="badge">Tech & AI</span>
+        </div>
+        <div class="bento-item">
+          <h3>Cybersecurity</h3>
+          <p>Network defense, ethical hacking, compliance, and threat analysis.</p>
+          <span class="badge">Tech & AI</span>
+        </div>
+        <div class="bento-item">
+          <h3>Cloud & DevOps</h3>
+          <p>AWS, Docker, Kubernetes, CI/CD automation, and cloud architecture.</p>
+          <span class="badge">Tech & AI</span>
+        </div>
+        <div class="bento-item">
+          <h3>Digital Marketing</h3>
+          <p>AI‑driven campaigns, analytics, SEO, and content strategy.</p>
+          <span class="badge">Business & Admin</span>
+        </div>
+        <div class="bento-item">
+          <h3>Business Admin</h3>
+          <p>Automation, ERP, project management, and operational workflows.</p>
+          <span class="badge">Business & Admin</span>
+        </div>
+        <div class="bento-item">
+          <h3>Professional Admin</h3>
+          <p>Corporate certifications, leadership, communication, and office management.</p>
+          <span class="badge">Business & Admin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY EFFICIA ===== -->
+    <section class="section" id="why">
+      <div class="split-section">
+        <div class="split-left">
+          <h2>Why Choose <span>Efficia</span>?</h2>
+          <p style="color: #4a6080; margin-top: 12px; font-size: 1.05rem;">We combine rigorous training with real‑world application to prepare you for tomorrow's challenges.</p>
+        </div>
+        <div class="split-right">
+          <div class="value-pillar">
+            <h3><span class="icon">⚡</span> AI‑Integrated Learning</h3>
+            <p>Every course embeds practical AI tools and data‑driven projects across all disciplines.</p>
+          </div>
+          <div class="value-pillar">
+            <h3><span class="icon">🎯</span> Practical Focus</h3>
+            <p>Industry case studies, capstone projects, and real‑world simulations from day one.</p>
+          </div>
+          <div class="value-pillar">
+            <h3><span class="icon">👨‍🏫</span> Expert Mentors</h3>
+            <p>Direct access to working professionals from top firms, with weekly mentorship sessions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CAREER PATH ===== -->
+    <section class="section" id="path">
+      <h2 class="section-title">Career <span>Path</span> Simulator</h2>
+      <div class="timeline">
+        <div class="timeline-step active">
+          <span class="timeline-dot"></span>
+          <div><strong>Foundation</strong><br />Core fundamentals & programming basics</div>
+        </div>
+        <div class="timeline-step">
+          <span class="timeline-dot"></span>
+          <div><strong>Advanced Diploma</strong><br />Specialisation tracks & real projects</div>
+        </div>
+        <div class="timeline-step">
+          <span class="timeline-dot"></span>
+          <div><strong>Capstone Project</strong><br />Portfolio‑ready work with industry mentor</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== CTA + FOOTER ===== -->
+  <div class="cta-footer-wrapper" id="contactSection">
+    <div class="cta-block" id="ctaBlock">
+      <h2>Admissions Open. <span>Build a Future‑Ready</span> Career.</h2>
+      <p>AI, Cybersecurity, and modern business workflows — your next cohort starts soon.</p>
+      <div class="cta-actions">
+        <button class="btn-cta-primary" onclick="openModal()">Enquire Now</button>
+        <button class="btn-cta-secondary" onclick="window.location.href='tel:+919292006482'">📞 +91 9292006482</button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="professional-footer" id="professionalFooter">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 style="color: white; text-transform: none; font-size: 1.2rem; letter-spacing: 0;">EFFICIA</h4>
+          <div class="brand-mission">
+            Empowering aspirants through rigorous, industry‑aligned training in Artificial Intelligence, Cybersecurity, and Modern Business Workflows.
+          </div>
+          <div class="trust-tag">⚡ Industry‑focused · certified</div>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <a href="#">Advanced Tech (AI, ML, Python)</a>
+          <a href="#">Cybersecurity Domain</a>
+          <a href="#">Digital Business (AI‑Marketing)</a>
+          <a href="#">Office Administration</a>
+        </div>
+        <div class="footer-col">
+          <h4>Institute</h4>
+          <a href="#">About Our Approach</a>
+          <a href="#">Admissions Process</a>
+          <a href="#">Career & Placement</a>
+          <a href="#">Student Resources</a>
+          <a href="#">Industry Mentorship</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get In Touch</h4>
+          <address class="footer-address">
+            <strong>📍</strong> Ayisha Residency, Valanchery,<br /> Malappuram, Kerala, 676552.
+          </address>
+          <p><strong>✉</strong> info@efficialearning.in</p>
+          <p><strong>📞</strong> +91 9292006482</p>
+          <p style="color: #95aecf; font-size: 0.85rem;">Mon – Sat: 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-utility">
+        <span>© 2026 Efficia Learning Institute. All rights reserved.</span>
+        <div class="footer-utility-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <!-- <div class="modal-overlay" id="enquiryModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3>Enquire <span>Now</span></h3>
+      <p>Fill in your details and our admissions team will get back to you within 24 hours.</p>
+      <form id="enquiryForm" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="tel" placeholder="Phone Number" required />
+        <button type="submit" class="btn-submit">Submit Enquiry</button>
+      </form>
+    </div>
+  </div> -->
+
+  <!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="enquiryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Enquire <span>Now</span></h3>
+    <p>Fill in your details and our admissions team will get back to you within 24 hours.</p>
+    
+    <form id="enquiryForm" onsubmit="handleFormSubmit(event)">
+      <!-- Web3Forms Access Key (already configured) -->
+      <input type="hidden" name="access_key" value="0df56caf-4f8c-44e9-9748-d3632b70e764">
+      
+      <!-- Anti-spam Honeypot field -->
+      <input type="checkbox" name="botcheck" class="hidden-honeypot" style="display: none;">
+      
+      <!-- Form fields with name attributes -->
+      <input type="text" name="Full Name" placeholder="Full Name" required />
+      <input type="email" name="Email Address" placeholder="Email Address" required />
+      <input type="tel" name="Phone Number" placeholder="Phone Number" required />
+      
+      <button type="submit" class="btn-submit">Submit Enquiry</button>
+    </form>
+  </div>
+</div>
+  <!-- <script src="script.js"></script> -->
+   <script src="sc.js   "></script>
+</body>
+</html>

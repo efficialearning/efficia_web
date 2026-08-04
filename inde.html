@@ -1,0 +1,27 @@
+ <div class="modal-overlay" id="enquiryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Enquire <span>Now</span></h3>
+    <p>Fill in your details and our admissions team will get back to you within 24 hours.</p>
+    
+    <!-- 1. Added Action and Method attributes -->
+    <form id="enquiryForm" action="https://api.web3forms.com/submit" method="POST">
+      
+      <!-- 2. REQUIRED: Replace 'YOUR_ACCESS_KEY_HERE' with the key sent to your email -->
+      <input type="hidden" name="access_key" value="0df56caf-4f8c-44e9-9748-d3632b70e764">
+      
+      <!-- Anti-spam Honeypot field (invisible to users, catches bot spam) -->
+      <input type="checkbox" name="botcheck" class="hidden-honeypot" style="display: none;">
+
+      <!-- 3. Added 'name' attributes to the inputs below -->
+      <input type="text" name="Full Name" placeholder="Full Name" required />
+      <input type="email" name="Email Address" placeholder="Email Address" required />
+      <input type="tel" name="Phone Number" placeholder="Phone Number" required />
+      
+      <!-- Optional: Redirects user to a clean success landing page after submitting -->
+      <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+      <button type="submit" class="btn-submit">Submit Enquiry</button>
+    </form>
+  </div>
+</div>
