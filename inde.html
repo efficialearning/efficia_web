@@ -1,27 +1,909 @@
- <div class="modal-overlay" id="enquiryModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <h3>Enquire <span>Now</span></h3>
-    <p>Fill in your details and our admissions team will get back to you within 24 hours.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- 1. Added Action and Method attributes -->
-    <form id="enquiryForm" action="https://api.web3forms.com/submit" method="POST">
-      
-      <!-- 2. REQUIRED: Replace 'YOUR_ACCESS_KEY_HERE' with the key sent to your email -->
-      <input type="hidden" name="access_key" value="0df56caf-4f8c-44e9-9748-d3632b70e764">
-      
-      <!-- Anti-spam Honeypot field (invisible to users, catches bot spam) -->
-      <input type="checkbox" name="botcheck" class="hidden-honeypot" style="display: none;">
+    <!-- --- ADVANCED SEO META TAGS --- -->
+    <title>Efficia Learning | Industry-Aligned Tech & Business Courses</title>
+    <meta name="description" content="Accelerate your career with Efficia Learning. Expert-led courses in AI, Cybersecurity, Cloud & DevOps, and AI-Integrated Digital Marketing. Build future-ready skills with 90% placement support.">
+    <meta name="keywords" content="Efficia Learning, AI Courses, Cybersecurity Training, Cloud Computing, AI-Integrated Digital Marketing Course, Business Administration, Tech Education, Career Growth, Online Certification">
+    <meta name="author" content="Efficia Learning">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://efficialearning.in">
 
-      <!-- 3. Added 'name' attributes to the inputs below -->
-      <input type="text" name="Full Name" placeholder="Full Name" required />
-      <input type="email" name="Email Address" placeholder="Email Address" required />
-      <input type="tel" name="Phone Number" placeholder="Phone Number" required />
-      
-      <!-- Optional: Redirects user to a clean success landing page after submitting -->
-      <input type="hidden" name="redirect" value="https://web3forms.com/success">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://efficialearning.in/">
+    <meta property="og:title" content="Efficia Learning | Build Future-Ready Careers">
+    <meta property="og:description" content="Industry-aligned training in AI, Cybersecurity, and modern business workflows. Get mentored by experts and secure your future.">
+    <meta property="og:image" content="https://efficialearning.in/efficia.png">
 
-      <button type="submit" class="btn-submit">Submit Enquiry</button>
-    </form>
-  </div>
-</div>
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://efficialearning.in/">
+    <meta property="twitter:title" content="Efficia Learning | Build Future-Ready Careers">
+    <meta property="twitter:description" content="Industry-aligned training in AI, Cybersecurity, and modern business workflows. Get mentored by experts and secure your future.">
+    <meta property="twitter:image" content="https://efficialearning.in/efficia.png">
+
+    <link rel="icon" type="image/png" href="efficia.png"> 
+
+    <!-- --- JSON-LD STRUCTURED DATA FOR GOOGLE SEARCH --- -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Efficia Learning",
+      "url": "https://efficialearning.in",
+      "logo": "https://efficialearning.in/efficia.png",
+      "description": "Industry-aligned training in AI, Cybersecurity, Cloud, and modern business workflows.",
+      "sameAs": [
+        "https://www.facebook.com/efficialearning",
+        "https://www.linkedin.com/company/efficialearning"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Professional Certification Programs",
+        "itemListElement": [
+          {"@type": "Course", "name": "AI & Machine Learning Core"},
+          {"@type": "Course", "name": "Cybersecurity"},
+          {"@type": "Course", "name": "Cloud & DevOps"},
+          {"@type": "Course", "name": "AI-Integrated Digital Marketing"},
+          {"@type": "Course", "name": "Business Administration"},
+          {"@type": "Course", "name": "Professional Administration"}
+        ]
+      }
+    }
+    </script>
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --navy: #001a33;
+            --gold: #FFD700;
+            --light-gold: #ffea75;
+            --white: #ffffff;
+            --gray: #f4f7f6;
+            --text-dark: #333;
+            --text-light: #666;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { color: var(--navy); margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; color: var(--text-light); }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--navy);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        
+        .logo-img { 
+            height: 45px; 
+            width: auto; 
+            max-width: 180px; 
+            object-fit: contain; 
+            border-radius: 4px; 
+        }
+        
+        .logo-text { color: var(--gold); font-weight: 700; font-size: 1.5rem; letter-spacing: 1px; }
+
+        nav ul { display: flex; list-style: none; gap: 20px; align-items: center; }
+        nav ul li a { color: var(--white); font-weight: 500; transition: var(--transition); }
+        nav ul li a:hover { color: var(--gold); }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background: var(--gold); color: var(--navy); }
+
+        .mobile-menu-btn { display: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+        /* --- HERO SECTION --- */
+        .hero-wrapper {
+            background: linear-gradient(135deg, var(--navy) 0%, #003366 100%);
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text { flex: 1; max-width: 600px; }
+
+        .hero-text h1 { 
+            color: var(--white); 
+            font-size: 3.5rem; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.1; 
+            font-weight: 800;
+        }
+        
+        .hero-text h1 span { color: var(--gold); }
+        
+        .hero-text p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2rem; 
+            color: #d1d5db; 
+            line-height: 1.6;
+        }
+
+        .hero-image { flex: 1; display: flex; justify-content: flex-end; }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            object-fit: cover;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container { flex-direction: column; text-align: center; gap: 40px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-image { justify-content: center; }
+            .hero-image img { max-width: 100%; }
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 20px; position: relative; }
+        .section-title::after {
+            content: ''; width: 80px; height: 4px; background-color: var(--gold);
+            position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+        }
+
+        /* --- CATEGORY TABS --- */
+        .category-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; margin-top: 30px; }
+        .tab-btn {
+            padding: 10px 25px; border: 2px solid var(--navy); background: transparent;
+            color: var(--navy); border-radius: 30px; font-weight: 600; cursor: pointer;
+            transition: var(--transition); font-size: 1rem;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--navy); color: var(--gold); }
+
+        /* --- PROGRAM CARDS --- */
+        .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .program-card {
+            background: var(--white); border-radius: 10px; padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06); border-top: 4px solid var(--gold);
+            transition: var(--transition); display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .program-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        
+        .program-logo { width: 50px; height: 50px; margin-bottom: 20px; fill: var(--navy); transition: var(--transition); }
+        .program-card:hover .program-logo { fill: var(--gold); transform: scale(1.1) rotate(5deg); }
+        
+        .program-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .program-card p { font-size: 0.95rem; flex-grow: 1; margin-bottom: 20px; }
+        .program-card.hidden { display: none; }
+
+        /* --- WHY CHOOSE US --- */
+        .why-us-section { background-color: var(--gray); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px; }
+        .feature-item { 
+            text-align: left; padding: 30px; background: var(--white); border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: var(--transition);
+        }
+        .feature-item:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        .feature-icon-svg {
+            width: 70px; height: 70px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--navy); border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 26, 51, 0.3);
+        }
+        .feature-icon-svg svg { width: 35px; height: 35px; fill: var(--gold); }
+        
+        .feature-item h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--navy); border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; }
+        .feature-item p { font-size: 0.95rem; text-align: justify; color: var(--text-light); margin-bottom: 0; }
+
+        /* --- CAREER PATH (ACCORDION STYLE) --- */
+        .career-path { display: flex; flex-direction: column; gap: 20px; max-width: 850px; margin: 40px auto 0 auto; }
+        .path-step {
+            background: var(--white); padding: 25px 30px; border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; align-items: flex-start;
+            gap: 25px; border-left: 5px solid var(--gold); transition: var(--transition);
+            cursor: pointer; overflow: hidden;
+        }
+        .path-step:hover { background: var(--navy); color: var(--white); }
+        .path-step:hover h3 { color: var(--gold); }
+        .path-step:hover p, .path-step:hover li { color: #d1d5db; }
+        .path-step.active { background: var(--navy); color: var(--white); }
+        .path-step.active h3 { color: var(--gold); }
+        .path-step.active p, .path-step.active li { color: #d1d5db; }
+        
+        .step-number {
+            background: var(--gold); color: var(--navy); width: 50px; height: 50px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.4rem; flex-shrink: 0; transition: var(--transition);
+        }
+        .path-content { flex: 1; }
+        
+        /* Accordion Animation */
+        .path-content ul { 
+            margin-top: 15px; padding-left: 20px; 
+            max-height: 0; opacity: 0; overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out, margin-top 0.4s ease-out;
+        }
+        .path-step.active .path-content ul { 
+            max-height: 300px; opacity: 1; margin-top: 15px;
+        }
+        .path-content li { margin-bottom: 8px; font-size: 0.95rem; color: var(--text-light); transition: var(--transition); }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .review-card {
+            background: var(--white); padding: 30px; border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee;
+        }
+        .review-stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 15px; }
+        .review-text { font-style: italic; color: var(--text-light); margin-bottom: 20px; }
+        .review-user { display: flex; align-items: center; gap: 15px; }
+        .avatar {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--navy);
+            color: var(--gold); display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 1.2rem;
+        }
+        .user-info h4 { margin: 0; font-size: 1rem; }
+        .user-info span { font-size: 0.85rem; color: var(--text-light); }
+
+        /* --- MODALS --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 26, 51, 0.85); z-index: 2000;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background: var(--white); padding: 40px; border-radius: 15px;
+            width: 100%; max-width: 500px; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto;
+        }
+        .modal-content.dashboard-modal { max-width: 850px; }
+        
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; color: var(--navy); border: none; background: none; }
+        .close-btn:hover { color: var(--gold); }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--navy); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;
+            font-family: var(--font-main); font-size: 1rem; transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--gold); outline: none; }
+        
+        /* Phone Input Group */
+        .phone-input-group { display: flex; gap: 10px; }
+        .phone-input-group select { width: 140px; flex-shrink: 0; padding-left: 5px; }
+        .phone-input-group input { flex-grow: 1; }
+
+        .submit-btn {
+            background: var(--gold); color: var(--navy); padding: 15px; border: none;
+            border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            width: 100%; transition: var(--transition);
+        }
+        .submit-btn:hover { background: var(--light-gold); transform: translateY(-2px); }
+
+        /* Custom Toast Alert Animation */
+        .custom-alert {
+            position: fixed; top: 20px; right: -400px; z-index: 9999;
+            background: var(--navy); color: var(--white);
+            padding: 15px 25px; border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-left: 5px solid var(--gold);
+            transition: right 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-width: 350px;
+        }
+        .custom-alert.show { right: 20px; }
+        .custom-alert.success { border-left-color: #25D366; }
+        .custom-alert.error { border-left-color: #dc3545; }
+
+        /* Academic Dashboard UI */
+        .dash-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gray); padding-bottom: 15px; margin-bottom: 20px; }
+        .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--gray); padding: 20px; border-radius: 10px; text-align: center; border-bottom: 3px solid var(--gold); }
+        .stat-card h3 { font-size: 2rem; margin-bottom: 5px; color: var(--navy); }
+        .stat-card p { font-size: 0.85rem; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+        .dash-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .dash-table th, .dash-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        .dash-table th { background: var(--navy); color: var(--white); font-weight: 500; }
+        .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .status-active { background: #d4edda; color: #155724; }
+        .status-upcoming { background: #fff3cd; color: #856404; }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--navy); color: var(--white); padding: 50px 20px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; }
+        .footer-col p { font-size: 0.9rem; color: #a0aab5; margin-bottom: 10px; }
+        .footer-col a { display: block; color: var(--white); opacity: 0.8; margin-bottom: 8px; transition: var(--transition); }
+        .footer-col a:hover { color: var(--gold); opacity: 1; }
+        .copyright { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; opacity: 0.7; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; flex-direction: column; position: absolute; top: 100%;
+                left: 0; width: 100%; background-color: var(--navy); padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2); text-align: center;
+            }
+            nav ul.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .path-step { flex-direction: column; align-items: center; text-align: center; }
+            .path-content ul { text-align: left; padding-left: 40px; }
+            
+            .dash-stats { grid-template-columns: 1fr 1fr; }
+            .dash-table { display: block; overflow-x: auto; }
+            .phone-input-group { flex-direction: column; }
+            .phone-input-group select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="efficia.png" alt="Efficia Learning Logo" class="logo-img">
+            <span class="logo-text">Efficia</span>
+        </div>
+        
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        
+        <nav id="navbar">
+            <ul>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#career-path">Career Path</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><button class="nav-btn" onclick="openModal('dashboardModal')">Academic Portal</button></li>
+                <li><button class="nav-btn" style="background: var(--gold); color: var(--navy);" onclick="openModal('enrollModal')">Enroll Now</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-wrapper">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Build <span>Future-Ready</span> Careers with Clarity</h1>
+                <p>Industry-aligned training in AI, Cybersecurity, and modern business workflows — designed for the next generation of professionals.</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students collaborating in a professional learning environment">
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRAMS SECTION -->
+    <section id="programs" class="container">
+        <h2 class="section-title">Our Programs</h2>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterPrograms('all', this)">All Programs</button>
+            <button class="tab-btn" onclick="filterPrograms('tech', this)">Tech & AI Track</button>
+            <button class="tab-btn" onclick="filterPrograms('business', this)">Business & Admin Track</button>
+        </div>
+
+        <div class="programs-grid" id="programsGrid">
+            
+            <!-- AI -->
+            <div class="program-card" data-category="tech">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 11V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10zM11 15h2v2h-2v-2zm0-8h2v2h-2V7zm-4 4h2v2H7v-2zm8 0h2v2h-2v-2z"/></svg>
+                <h3>AI & Machine Learning Core</h3>
+                <p>Python, TensorFlow, deployment pipelines, and real-world AI applications. Master the algorithms shaping the future.</p>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="program-card" data-category="tech">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                <h3>Cybersecurity</h3>
+                <p>Network defense, ethical hacking, compliance, and threat analysis. Protect digital infrastructure from modern threats.</p>
+            </div>
+
+            <!-- Cloud -->
+            <div class="program-card" data-category="tech">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/></svg>
+                <h3>Cloud & DevOps</h3>
+                <p>AWS, Docker, Kubernetes, CI/CD automation, and cloud architecture. Build scalable and resilient systems.</p>
+            </div>
+
+            <!-- AI-Integrated Digital Marketing (Trending Up Logo) -->
+            <div class="program-card" data-category="business">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                <h3>AI-Integrated Digital Marketing</h3>
+                <p>AI-driven campaigns, analytics, SEO, and content strategy. Learn to grow brands and drive conversions in the digital age.</p>
+            </div>
+
+            <!-- Business Administration -->
+            <div class="program-card" data-category="business">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/><path d="M7 11h10v2H7zM7 15h7v2H7z"/></svg>
+                <h3>Business Administration</h3>
+                <p>Automation, ERP, project management, and operational workflows. Streamline business processes for maximum efficiency.</p>
+            </div>
+
+            <!-- Professional Administration -->
+            <div class="program-card" data-category="business">
+                <svg class="program-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                <h3>Professional Administration</h3>
+                <p>Corporate certifications, leadership, communication, and office management. Develop soft skills for executive roles.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us" class="why-us-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Efficia?</h2>
+            <div class="features-grid">
+                
+                <!-- AI Integrated -->
+                <div class="feature-item">
+                    <div class="feature-icon-svg">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 11V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10zM11 15h2v2h-2v-2zm0-8h2v2h-2V7zm-4 4h2v2H7v-2zm8 0h2v2h-2v-2z"/></svg>
+                    </div>
+                    <h3>AI-Integrated Learning</h3>
+                    <p>Every course embeds practical AI tools and data-driven projects. You don't just learn about AI—you learn with it, ensuring you are ready to lead in an AI-first global economy.</p>
+                </div>
+
+                <!-- Practical Focus (Target Logo) -->
+                <div class="feature-item">
+                    <div class="feature-icon-svg">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+                    </div>
+                    <h3>Practical Focus</h3>
+                    <p>We emphasize hands-on, experiential learning from day one. Our curriculum is built around real-world case studies and capstone projects, ensuring you graduate with a portfolio-ready collection of work.</p>
+                </div>
+
+                <!-- Expert Mentors -->
+                <div class="feature-item">
+                    <div class="feature-icon-svg">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                    </div>
+                    <h3>Expert Mentors</h3>
+                    <p>Get paired with working professionals from top global firms. Through weekly one-on-one sessions, they provide personalized career guidance, resume reviews, and mock interviews to give you a distinct advantage.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER PATH SIMULATOR (ACCORDION) -->
+    <section id="career-path" class="container">
+        <h2 class="section-title">Career Path Simulator</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: var(--text-light);">Tap on each step to explore what you will learn.</p>
+        
+        <div class="career-path">
+            
+            <!-- Step 1 -->
+            <div class="path-step" onclick="togglePath(this)">
+                <div class="step-number">1</div>
+                <div class="path-content">
+                    <h3>Foundation</h3>
+                    <p>Build a strong base with core fundamentals before diving into advanced topics.</p>
+                    <ul>
+                        <li>Introduction to Programming (Python/JS)</li>
+                        <li>Basic Mathematics & Logic Building</li>
+                        <li>Understanding Operating Systems & Networks</li>
+                        <li>Version Control & Collaborative Tools</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="path-step" onclick="togglePath(this)">
+                <div class="step-number">2</div>
+                <div class="path-content">
+                    <h3>Advanced Diploma</h3>
+                    <p>Choose your specialization track and start applying skills to real projects.</p>
+                    <ul>
+                        <li>Deep Dive into AI Models / Ethical Hacking / Cloud Architecture</li>
+                        <li>Agile Development & Professional Workflows</li>
+                        <li>Database Management & API Integration</li>
+                        <li>Building Scalable Microservices</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="path-step" onclick="togglePath(this)">
+                <div class="step-number">3</div>
+                <div class="path-content">
+                    <h3>Capstone Project</h3>
+                    <p>Work on a portfolio-ready project guided by an industry mentor.</p>
+                    <ul>
+                        <li>End-to-End Project Development</li>
+                        <li>Code Review & Industry Standard Deployment</li>
+                        <li>Resume Building & Mock Technical Interviews</li>
+                        <li>Final Presentation to Industry Panel</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- REVIEWS & COMMENTS SECTION -->
+    <section id="reviews" class="container" style="background: var(--gray); border-radius: 15px;">
+        <h2 class="section-title">Student Reviews & Success</h2>
+        <div class="reviews-grid">
+            
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The AI & Machine Learning Core program completely transformed my career. The mentors are industry experts who actually care about your progress. The capstone project gave me a portfolio to show top employers."</p>
+                <div class="review-user">
+                    <div class="avatar">SJ</div>
+                    <div class="user-info">
+                        <h4>Sarah Jenkins</h4>
+                        <span>Data Analyst at TechCorp</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"I enrolled in the Cybersecurity track to upskill. The practical, hands-on labs and real-world threat simulations were exactly what I needed. The placement support at Efficia is top-notch."</p>
+                <div class="review-user">
+                    <div class="avatar" style="background: #0056b3;">RS</div>
+                    <div class="user-info">
+                        <h4>Rahul Sharma</h4>
+                        <span>Security Specialist</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"The AI-Integrated Digital Marketing curriculum is perfectly aligned with what agencies are looking for today. I loved the AI-driven campaign modules. Highly recommend it for anyone looking to enter the marketing space."</p>
+                <div class="review-user">
+                    <div class="avatar" style="background: #6c757d;">EC</div>
+                    <div class="user-info">
+                        <h4>Emily Chen</h4>
+                        <span>Marketing Director</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ENROLLMENT MODAL -->
+    <div id="enrollModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('enrollModal')">&times;</button>
+            <h2 style="text-align: center; color: var(--navy); margin-bottom: 30px;">Enroll in Efficia</h2>
+            
+            <!-- Form updated to POST to Formspree -->
+            <form id="enquiryForm" action="https://formspree.io/f/mvkagdoy" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="full_name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="John@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="phone-input-group">
+                        <select id="country-code" name="country_code" required>
+                            <option value="+91" selected>🇮🇳 IN +91</option>
+                            <option value="+1">🇺🇸 US +1</option>
+                            <option value="+44">🇬🇧 UK +44</option>
+                            <option value="+971">🇦🇪 UAE +971</option>
+                            <option value="+61">🇦🇺 AUS +61</option>
+                            <option value="+65">🇸🇬 SG +65</option>
+                            <option value="+49">🇩🇪 DE +49</option>
+                            <option value="+33">🇫🇷 FR +33</option>
+                            <option value="+81">🇯🇵 JP +81</option>
+                            <option value="+86">🇨🇳 CN +86</option>
+                            <option value="+27">🇿🇦 ZA +27</option>
+                            <option value="+55">🇧🇷 BR +55</option>
+                        </select>
+                        <!-- Pattern validates minimum 10 digits -->
+                        <input type="tel" id="phone" name="phone_number" placeholder="98765 43210" pattern="[0-9]{10,15}" title="Please enter a valid 10 to 15 digit phone number" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="course">Select Program</label>
+                    <select id="course" name="program" required>
+                        <option value="">-- Choose a Program --</option>
+                        <option value="AI & Machine Learning Core">AI & Machine Learning Core</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                        <option value="Cloud & DevOps">Cloud & DevOps</option>
+                        <option value="AI-Integrated Digital Marketing">AI-Integrated Digital Marketing</option>
+                        <option value="Business Administration">Business Administration</option>
+                        <option value="Professional Administration">Professional Administration</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Submit Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ACADEMIC DASHBOARD MODAL -->
+    <div id="dashboardModal" class="modal-overlay">
+        <div class="modal-content dashboard-modal">
+            <button class="close-btn" onclick="closeModal('dashboardModal')">&times;</button>
+            
+            <div class="dash-header">
+                <h2 style="margin: 0;">Academic Dashboard</h2>
+                <div style="background: var(--gold); padding: 5px 15px; border-radius: 20px; font-weight: bold; color: var(--navy);">Institute Overview</div>
+            </div>
+            
+            <p>Real-time institutional performance and academic metrics.</p>
+            
+            <div class="dash-stats">
+                <div class="stat-card">
+                    <h3>500+</h3>
+                    <p>Enrolled Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3>20+</h3>
+                    <p>Expert Faculty</p>
+                </div>
+                <div class="stat-card">
+                    <h3>90%</h3>
+                    <p>Placement Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h3>10</h3>
+                    <p>Live Cohorts</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px; font-size: 1.2rem;">Upcoming Academic Schedule</h3>
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Course / Event</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AI & Machine Learning Core - Live Lecture</td>
+                        <td>Today, 6:00 PM</td>
+                        <td><span class="status-badge status-active">Live Now</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cybersecurity Lab Simulation</td>
+                        <td>Tomorrow, 10:00 AM</td>
+                        <td><span class="status-badge status-upcoming">Upcoming</span></td>
+                    </tr>
+                    <tr>
+                        <td>AI-Integrated Digital Marketing Capstone Review</td>
+                        <td>Friday, 2:00 PM</td>
+                        <td><span class="status-badge status-upcoming">Upcoming</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST ALERT -->
+    <div id="customAlert" class="custom-alert">
+        <p id="alertMessage" style="margin:0; color: var(--white); font-weight: 500;"></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Efficia Learning</h4>
+                <p>Build future-ready careers with clarity. Industry-aligned training for the next generation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#programs">Programs</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#career-path">Career Path</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Email: info@efficialearning.in</p>
+                <p>Web: efficialearning.in</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Efficia Learning. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- CUSTOM TOAST ALERT FUNCTION ---
+        function showAlert(message, type = 'success') {
+            const alertBox = document.getElementById('customAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            // Remove existing classes
+            alertBox.className = 'custom-alert';
+            
+            // Add new type class (success/error)
+            alertBox.classList.add(type);
+            alertMessage.innerText = message;
+            
+            // Trigger animation
+            setTimeout(() => {
+                alertBox.classList.add('show');
+            }, 10);
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 4000);
+        }
+
+        // --- ACCORDION LOGIC FOR CAREER PATH ---
+        function togglePath(element) {
+            // Close other open paths
+            document.querySelectorAll('.path-step').forEach(step => {
+                if (step !== element) {
+                    step.classList.remove('active');
+                }
+            });
+            // Toggle the clicked one
+            element.classList.toggle('active');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navbar').querySelector('ul');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    const nav = document.getElementById('navbar').querySelector('ul');
+                    if(nav.classList.contains('active')) nav.classList.remove('active');
+                }
+            });
+        });
+
+        // --- CATEGORY FILTER LOGIC ---
+        function filterPrograms(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.program-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                    card.style.opacity = '0';
+                    setTimeout(() => { card.style.opacity = '1'; }, 50);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal Open/Close Logic
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            const nav = document.getElementById('navbar').querySelector('ul');
+            if(nav.classList.contains('active')) nav.classList.remove('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal-overlay');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Scroll Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.program-card, .feature-item, .path-step, .review-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+
+    <!-- FORMPREE AJAX SCRIPT -->
+    <script>
+        // Initialize Formspree Official AJAX Library
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        
+        formspree('initForm', {
+            formElement: '#enquiryForm',
+            formId: 'mvkagdoy',
+            
+            // This runs if the form is submitted successfully
+            onSuccess: function () {
+                showAlert('Registration details submitted successfully! We will contact you soon.', 'success');
+                closeModal('enrollModal');
+                document.getElementById('enquiryForm').reset();
+                // Reset dropdown to default +91
+                document.getElementById('country-code').value = '+91';
+            },
+            
+            // This runs if there is an error (like a 422)
+            onError: function (errors) {
+                console.error(errors);
+                showAlert('Oops! There was a problem submitting your form. Please try again.', 'error');
+            }
+        });
+    </script>
+    <!-- Load the Formspree library -->
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
